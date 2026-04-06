@@ -1,6 +1,7 @@
 import express, { Express } from "express";
 import championshipRoutes from "./routes/championshipRoutes";
 import matchRoutes from "./routes/matchRoutes";
+import wrestlerRoutes from "./routes/wrestlerRoutes";
 
 // Initialize Express application
 const app: Express = express();
@@ -23,5 +24,6 @@ app.get("/api/v1/health", (req, res) => {
 
 app.use("/api/v1/championships", championshipRoutes);
 app.use("/api/v1/matches", matchRoutes);
+app.use("/api/v1/wrestlers", wrestlerRoutes);
 
 export default app;

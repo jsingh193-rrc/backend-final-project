@@ -3,6 +3,7 @@
         "target": "ES6", // Specifies the target JavaScript version.
         "module": "commonjs", // Specifies the module system to use.
         "strict": true, // Enable all strict type-checking options.
+        "types": ["node", "jest"], // Include Node.js and Jest global types.
         "esModuleInterop": true, // Enables compatibility with CommonJS modules.
         "skipLibCheck": true, // Skip type checking of declaration files.
         "forceConsistentCasingInFileNames": true, // Disallow inconsistently-cased references to the same file.
@@ -15,6 +16,6 @@
         "noImplicitThis": true, // Raise error on 'this' expressions with an implied 'any' type.
         "alwaysStrict": true // Ensure 'use strict' is always emitted.
     },
-    "include": ["src/**/*", "tests/**/*"], // Include all TypeScript files in the 'src' and 'tests' directories.
+    "include": ["src/**/*", "test/**/*", "tests/**/*"], // Include source and test files.
     "exclude": ["node_modules", "dist"] // Exclude 'node_modules' and 'dist' directories.
 }

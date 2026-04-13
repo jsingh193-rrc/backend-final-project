@@ -1,11 +1,20 @@
 import express, { Express } from "express";
+import cors from "cors";
+import dotenv from "dotenv";
 import championshipRoutes from "./routes/championshipRoutes";
+import { getCorsOptions } from "./config/corsConfig";
+import { getHelmetConfig } from "./config/helmetConfig";
+import setupSwagger from "./config/swagger";
 import matchRoutes from "./routes/matchRoutes";
 import wrestlerRoutes from "./routes/wrestlerRoutes";
+
+dotenv.config();
 
 // Initialize Express application
 const app: Express = express();
 
+app.use(getHelmetConfig());
+app.use(cors(getCorsOptions()));
 app.use(express.json());
 
 // Define a route
@@ -21,6 +30,8 @@ app.get("/api/v1/health", (req, res) => {
         version: "1.0.0",
     });
 });
+
+setupSwagger(app);
 
 app.use("/api/v1/championships", championshipRoutes);
 app.use("/api/v1/matches", matchRoutes);

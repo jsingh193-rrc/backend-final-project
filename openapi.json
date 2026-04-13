@@ -1,0 +1,491 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "WWE Management API Documentation",
+    "version": "1.0.0",
+    "description": "API documentation for WWE capstone resources."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api/v1",
+      "description": "Local server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Wrestler": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "isActive",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "wrestler_123"
+          },
+          "name": {
+            "type": "string",
+            "example": "Roman Reigns"
+          },
+          "brand": {
+            "type": "string",
+            "example": "SmackDown"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Match": {
+        "type": "object",
+        "required": [
+          "id",
+          "eventName",
+          "wrestlerIds",
+          "status",
+          "eventDate",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "match_123"
+          },
+          "eventName": {
+            "type": "string",
+            "example": "WrestleMania Night 1"
+          },
+          "wrestlerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "winnerId": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "completed"
+            ]
+          },
+          "eventDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Championship": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "brand",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "title_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "WWE Championship"
+          },
+          "brand": {
+            "type": "string",
+            "example": "SmackDown"
+          },
+          "currentChampionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Resource not found"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "tags": [
+          "Health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Service is healthy"
+          }
+        }
+      }
+    },
+    "/championships": {
+      "get": {
+        "summary": "Get all championships",
+        "tags": [
+          "Championships"
+        ],
+        "responses": {
+          "200": {
+            "description": "Championship list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a championship",
+        "tags": [
+          "Championships"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Championship"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Championship created"
+          }
+        }
+      }
+    },
+    "/championships/{id}": {
+      "get": {
+        "summary": "Get championship by ID",
+        "tags": [
+          "Championships"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Championship found"
+          },
+          "404": {
+            "description": "Championship not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update championship by ID",
+        "tags": [
+          "Championships"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Championship updated"
+          },
+          "404": {
+            "description": "Championship not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete championship by ID",
+        "tags": [
+          "Championships"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Championship deleted"
+          },
+          "404": {
+            "description": "Championship not found"
+          }
+        }
+      }
+    },
+    "/matches": {
+      "get": {
+        "summary": "Get all matches",
+        "tags": [
+          "Matches"
+        ],
+        "responses": {
+          "200": {
+            "description": "Match list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a match",
+        "tags": [
+          "Matches"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Match"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Match created"
+          }
+        }
+      }
+    },
+    "/matches/{id}": {
+      "get": {
+        "summary": "Get match by ID",
+        "tags": [
+          "Matches"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Match found"
+          },
+          "404": {
+            "description": "Match not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update match by ID",
+        "tags": [
+          "Matches"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Match updated"
+          },
+          "404": {
+            "description": "Match not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete match by ID",
+        "tags": [
+          "Matches"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Match deleted"
+          },
+          "404": {
+            "description": "Match not found"
+          }
+        }
+      }
+    },
+    "/wrestlers": {
+      "get": {
+        "summary": "Get all wrestlers",
+        "tags": [
+          "Wrestlers"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrestler list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a wrestler",
+        "tags": [
+          "Wrestlers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Wrestler"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Wrestler created"
+          }
+        }
+      }
+    },
+    "/wrestlers/{id}": {
+      "get": {
+        "summary": "Get wrestler by ID",
+        "tags": [
+          "Wrestlers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrestler found"
+          },
+          "404": {
+            "description": "Wrestler not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update wrestler by ID",
+        "tags": [
+          "Wrestlers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrestler updated"
+          },
+          "404": {
+            "description": "Wrestler not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete wrestler by ID",
+        "tags": [
+          "Wrestlers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Wrestler deleted"
+          },
+          "404": {
+            "description": "Wrestler not found"
+          }
+        }
+      }
+    }
+  },
+  "tags": []
+}

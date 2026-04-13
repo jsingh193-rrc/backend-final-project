@@ -67,4 +67,26 @@ describe("Basic CRUD/API tests", () => {
         expect(listMatchesResponse.status).toBe(200);
         expect(listMatchesResponse.body[0].status).toBe("completed");
     });
+
+    it("returns scheduler status", async () => {
+        const response: Response = await request(app).get("/api/v1/scheduler/status");
+
+        expect(response.status).toBe(200);
+        expect(response.body).toHaveProperty("enabled");
+        expect(response.body).toHaveProperty("cronExpression");
+        expect(response.body).toHaveProperty("lastRunAt");
+        expect(response.body).toHaveProperty("lastProcessed");
+        expect(response.body).toHaveProperty("lastAutoCompleted");
+        expect(response.body).toHaveProperty("totalAutoCompleted");
+    });
+
+    it("runs scheduler once with no matches", async () => {
+        const response: Response = await request(app)
+            .post("/api/v1/scheduler/run-once")
+            .send();
+
+        expect(response.status).toBe(200);
+        expect(response.body.processed).toBe(0);
+        expect(response.body.autoCompleted).toBe(0);
+    });
 });

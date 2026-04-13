@@ -6,6 +6,7 @@ import { getCorsOptions } from "./config/corsConfig";
 import { getHelmetConfig } from "./config/helmetConfig";
 import setupSwagger from "./config/swagger";
 import matchRoutes from "./routes/matchRoutes";
+import schedulerRoutes from "./routes/schedulerRoutes";
 import wrestlerRoutes from "./routes/wrestlerRoutes";
 
 dotenv.config();
@@ -35,6 +36,7 @@ setupSwagger(app);
 
 app.use("/api/v1/championships", championshipRoutes);
 app.use("/api/v1/matches", matchRoutes);
+app.use("/api/v1/scheduler", schedulerRoutes);
 app.use("/api/v1/wrestlers", wrestlerRoutes);
 
 export default app;
